@@ -144,7 +144,10 @@
     const PASSWORD = "141106";
 
     function updateGate() {
-      const now = Date.now();
+      const now = new URLSearchParams(window.location.search)
+  .get("preview") === "yes"
+  ? unlockTime
+  : Date.now();
 
       if (now >= unlockTime) {
         document.getElementById("locked").classList.add("hidden");
