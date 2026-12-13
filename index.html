@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little Christmas Surprise 🎄</title>
+  <title>A Christmas Surprise</title>
 
   <style>
     * {
@@ -18,78 +18,128 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #071d17, #123c2b, #071d17);
+      padding: 20px;
+      background:
+        radial-gradient(circle at top, #8f1d32, transparent 65%),
+        linear-gradient(135deg, #240710, #570d20, #310814);
       color: #fff;
       font-family: Georgia, serif;
       text-align: center;
-      padding: 20px;
     }
 
     .container {
       width: 100%;
-      max-width: 480px;
-      padding: 40px 25px;
-      border: 1px solid #c9a96e;
-      border-radius: 18px;
-      background: rgba(0, 0, 0, 0.2);
-      box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
-    }
-
-    .decor {
-      font-size: 35px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      color: #f2d7a0;
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    p {
-      color: #eee4d1;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #c9a96e;
-      border-radius: 8px;
-      background: #f8f3e9;
-      font-size: 16px;
-      text-align: center;
-      margin: 10px 0;
-    }
-
-    button {
-      padding: 13px 28px;
-      background: #c9a96e;
-      color: #10251c;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    button:hover {
-      background: #e6c88f;
+      max-width: 420px;
+      padding: 38px 25px;
+      border: 1px solid #d6ad75;
+      border-radius: 20px;
+      background: rgba(45, 5, 17, 0.75);
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
     }
 
     .hidden {
       display: none;
     }
 
-    #angry {
-      font-size: 65px;
-      margin: 20px;
+    .small-heading {
+      color: #e7c99b;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
     }
 
-    #message {
-      color: #f2d7a0;
+    h1 {
+      font-size: 34px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #ead9d9;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .sticker {
+      font-size: 65px;
+      margin: 20px 0;
+    }
+
+    #countdown {
+      margin-top: 25px;
+      color: #f0c98c;
+      font-size: 23px;
+      letter-spacing: 2px;
+    }
+
+    .display {
+      min-height: 58px;
+      margin: 25px 0 18px;
+      padding: 15px;
+      border: 1px solid #b88a62;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-size: 25px;
+      letter-spacing: 12px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .key {
+      min-height: 55px;
+      border: 1px solid rgba(214,173,117,0.65);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .key:hover {
+      background: #8f1d32;
+      border-color: #f0c98c;
+    }
+
+    .key:active {
+      transform: scale(0.95);
+    }
+
+    .message {
+      min-height: 22px;
       margin-top: 15px;
+      color: #f3b4b4;
+      font-size: 13px;
+    }
+
+    .enter {
+      background: #d6ad75;
+      color: #310814;
+      font-weight: bold;
+    }
+
+    .enter:hover {
+      background: #f0c98c;
+      color: #310814;
+    }
+
+    .welcome {
+      color: #f0c98c;
+      font-size: 38px;
+      margin-bottom: 18px;
+    }
+
+    .gold-line {
+      width: 55px;
+      height: 1px;
+      background: #d6ad75;
+      margin: 22px auto;
     }
   </style>
 </head>
@@ -98,85 +148,157 @@
 
   <main class="container">
 
+    <!-- LOCKED SCREEN -->
     <section id="locked">
-      <div class="decor">🎄 ✨ 🎄</div>
-      <h1>Too early!</h1>
-      <div id="angry">😠</div>
-      <p>Someone is a little too excited.</p>
-      <p id="countdown">Waiting for Christmas...</p>
-    </section>
+      <div class="small-heading">A little surprise awaits</div>
 
-    <section id="passwordScreen" class="hidden">
-      <div class="decor">🔐 🎁</div>
-      <h1>A Little Secret</h1>
-      <p>Okay, Christmas is here. But first...</p>
-      <p>What's the special date?</p>
+      <div class="sticker">😠</div>
 
-      <input
-        type="password"
-        id="password"
-        placeholder="Enter the password"
-      >
+      <h1>Too Early!</h1>
 
-      <button onclick="checkPassword()">Unlock ❤️</button>
-      <p id="message"></p>
-    </section>
-
-    <section id="welcome" class="hidden">
-      <div class="decor">🎄 ❤️ 🎄</div>
-      <h1>Merry Christmas!</h1>
       <p>
-        A little Christmas surprise,<br>
-        made especially for you.
+        Patience, patience.<br>
+        This little surprise isn't ready for you yet.
       </p>
-      <p>There's a lot more waiting inside. ✨</p>
+
+      <div id="countdown">Loading...</div>
+    </section>
+
+    <!-- PASSWORD SCREEN -->
+    <section id="passwordScreen" class="hidden">
+      <div class="small-heading">A little something for you</div>
+
+      <h1>One little secret.</h1>
+
+      <p>Enter the special four-digit code.</p>
+
+      <div class="display" id="display">____</div>
+
+      <div class="keypad">
+        <button class="key" onclick="pressKey('1')">1</button>
+        <button class="key" onclick="pressKey('2')">2</button>
+        <button class="key" onclick="pressKey('3')">3</button>
+
+        <button class="key" onclick="pressKey('4')">4</button>
+        <button class="key" onclick="pressKey('5')">5</button>
+        <button class="key" onclick="pressKey('6')">6</button>
+
+        <button class="key" onclick="pressKey('7')">7</button>
+        <button class="key" onclick="pressKey('8')">8</button>
+        <button class="key" onclick="pressKey('9')">9</button>
+
+        <button class="key" onclick="clearPassword()">C</button>
+        <button class="key" onclick="pressKey('0')">0</button>
+        <button class="key" onclick="backspace()">⌫</button>
+
+        <button class="key enter" style="grid-column: span 3;"
+          onclick="checkPassword()">ENTER ↗</button>
+      </div>
+
+      <div class="message" id="message"></div>
+    </section>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcome" class="hidden">
+      <div class="small-heading">Finally, you're here</div>
+
+      <div class="welcome">Merry Christmas</div>
+
+      <div class="gold-line"></div>
+
+      <p>
+        I made a little something for you.<br>
+        Take your time. There's a lot of love in here.
+      </p>
     </section>
 
   </main>
 
   <script>
-    // Christmas midnight in Indian Standard Time
     const unlockTime = new Date(
       "2026-12-25T00:00:00+05:30"
     ).getTime();
 
-    // Replace this placeholder later with the chosen password.
-    const PASSWORD = "141106";
+    const PASSWORD = "1411";
+    let enteredPassword = "";
+
+    const locked = document.getElementById("locked");
+    const passwordScreen = document.getElementById("passwordScreen");
+    const welcome = document.getElementById("welcome");
+    const display = document.getElementById("display");
+    const message = document.getElementById("message");
+    const countdown = document.getElementById("countdown");
+
+    // Preview mode: add ?preview=yes to the website URL
+    const previewMode = new URLSearchParams(
+      window.location.search
+    ).get("preview") === "yes";
 
     function updateGate() {
-      const now = new URLSearchParams(window.location.search)
-  .get("preview") === "yes"
-  ? unlockTime
-  : Date.now();
+      const now = previewMode ? unlockTime : Date.now();
 
       if (now >= unlockTime) {
-        document.getElementById("locked").classList.add("hidden");
-        document.getElementById("passwordScreen").classList.remove("hidden");
+        locked.classList.add("hidden");
+        passwordScreen.classList.remove("hidden");
       } else {
-        const remaining = unlockTime - now;
+        locked.classList.remove("hidden");
+        passwordScreen.classList.add("hidden");
 
-        const days = Math.floor(remaining / 86400000);
-        const hours = Math.floor((remaining % 86400000) / 3600000);
-        const minutes = Math.floor((remaining % 3600000) / 60000);
-        const seconds = Math.floor((remaining % 60000) / 1000);
+        const distance = unlockTime - now;
 
-        document.getElementById("countdown").textContent =
-          `${days}d ${hours}h ${minutes}m ${seconds}s remaining`;
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor(
+          (distance % (1000 * 60 * 60)) / (1000 * 60)
+        );
+        const seconds = Math.floor(
+          (distance % (1000 * 60)) / 1000
+        );
+
+        countdown.textContent =
+          `${days}d ${hours}h ${minutes}m ${seconds}s`;
       }
+    }
+
+    function updateDisplay() {
+      display.textContent =
+        enteredPassword.padEnd(4, "_").split("").join(" ");
+    }
+
+    function pressKey(number) {
+      if (enteredPassword.length < 4) {
+        enteredPassword += number;
+        updateDisplay();
+        message.textContent = "";
+      }
+    }
+
+    function backspace() {
+      enteredPassword = enteredPassword.slice(0, -1);
+      updateDisplay();
+      message.textContent = "";
+    }
+
+    function clearPassword() {
+      enteredPassword = "";
+      updateDisplay();
+      message.textContent = "";
     }
 
     function checkPassword() {
-      const entered = document.getElementById("password").value;
-
-      if (entered === PASSWORD) {
-        document.getElementById("passwordScreen").classList.add("hidden");
-        document.getElementById("welcome").classList.remove("hidden");
+      if (enteredPassword === PASSWORD) {
+        passwordScreen.classList.add("hidden");
+        welcome.classList.remove("hidden");
       } else {
-        document.getElementById("message").textContent =
-          "Oops! That's not the right date. Try again ❤️";
+        message.textContent = "Hmm... that's not the right code. Try again.";
+        enteredPassword = "";
+        updateDisplay();
       }
     }
 
+    updateDisplay();
     updateGate();
     setInterval(updateGate, 1000);
   </script>
