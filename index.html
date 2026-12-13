@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Christmas Surprise 🎄</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #071d17, #123c2b, #071d17);
+      color: #fff;
+      font-family: Georgia, serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 40px 25px;
+      border: 1px solid #c9a96e;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.2);
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .decor {
+      font-size: 35px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      color: #f2d7a0;
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #eee4d1;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #c9a96e;
+      border-radius: 8px;
+      background: #f8f3e9;
+      font-size: 16px;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 13px 28px;
+      background: #c9a96e;
+      color: #10251c;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #e6c88f;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #angry {
+      font-size: 65px;
+      margin: 20px;
+    }
+
+    #message {
+      color: #f2d7a0;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <section id="locked">
+      <div class="decor">🎄 ✨ 🎄</div>
+      <h1>Too early!</h1>
+      <div id="angry">😠</div>
+      <p>Someone is a little too excited.</p>
+      <p id="countdown">Waiting for Christmas...</p>
+    </section>
+
+    <section id="passwordScreen" class="hidden">
+      <div class="decor">🔐 🎁</div>
+      <h1>A Little Secret</h1>
+      <p>Okay, Christmas is here. But first...</p>
+      <p>What's the special date?</p>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter the password"
+      >
+
+      <button onclick="checkPassword()">Unlock ❤️</button>
+      <p id="message"></p>
+    </section>
+
+    <section id="welcome" class="hidden">
+      <div class="decor">🎄 ❤️ 🎄</div>
+      <h1>Merry Christmas!</h1>
+      <p>
+        A little Christmas surprise,<br>
+        made especially for you.
+      </p>
+      <p>There's a lot more waiting inside. ✨</p>
+    </section>
+
+  </main>
+
+  <script>
+    // Christmas midnight in Indian Standard Time
+    const unlockTime = new Date(
+      "2026-12-25T00:00:00+05:30"
+    ).getTime();
+
+    // Replace this placeholder later with the chosen password.
+    const PASSWORD = "141106";
+
+    function updateGate() {
+      const now = Date.now();
+
+      if (now >= unlockTime) {
+        document.getElementById("locked").classList.add("hidden");
+        document.getElementById("passwordScreen").classList.remove("hidden");
+      } else {
+        const remaining = unlockTime - now;
+
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        document.getElementById("countdown").textContent =
+          `${days}d ${hours}h ${minutes}m ${seconds}s remaining`;
+      }
+    }
+
+    function checkPassword() {
+      const entered = document.getElementById("password").value;
+
+      if (entered === PASSWORD) {
+        document.getElementById("passwordScreen").classList.add("hidden");
+        document.getElementById("welcome").classList.remove("hidden");
+      } else {
+        document.getElementById("message").textContent =
+          "Oops! That's not the right date. Try again ❤️";
+      }
+    }
+
+    updateGate();
+    setInterval(updateGate, 1000);
+  </script>
+
+</body>
+</html>
