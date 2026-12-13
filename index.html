@@ -29,16 +29,17 @@
 
     .container {
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       padding: 38px 25px;
       border: 1px solid #d6ad75;
       border-radius: 20px;
-      background: rgba(45, 5, 17, 0.75);
+      background: rgba(45, 5, 17, 0.78);
       box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     .small-heading {
@@ -57,7 +58,7 @@
 
     p {
       color: #ead9d9;
-      line-height: 1.7;
+      line-height: 1.8;
       font-size: 15px;
     }
 
@@ -69,7 +70,7 @@
     #countdown {
       margin-top: 25px;
       color: #f0c98c;
-      font-size: 23px;
+      font-size: 22px;
       letter-spacing: 2px;
     }
 
@@ -111,13 +112,6 @@
       transform: scale(0.95);
     }
 
-    .message {
-      min-height: 22px;
-      margin-top: 15px;
-      color: #f3b4b4;
-      font-size: 13px;
-    }
-
     .enter {
       background: #d6ad75;
       color: #310814;
@@ -127,6 +121,13 @@
     .enter:hover {
       background: #f0c98c;
       color: #310814;
+    }
+
+    .message {
+      min-height: 22px;
+      margin-top: 15px;
+      color: #f3b4b4;
+      font-size: 13px;
     }
 
     .welcome {
@@ -141,6 +142,92 @@
       background: #d6ad75;
       margin: 22px auto;
     }
+
+    .letter-button {
+      margin-top: 30px;
+      padding: 15px 25px;
+      border: 1px solid #d6ad75;
+      border-radius: 10px;
+      background: #d6ad75;
+      color: #310814;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .letter-button:hover {
+      background: transparent;
+      color: #f0c98c;
+    }
+
+    .screen {
+      animation: fadeIn 0.8s ease;
+    }
+
+    .page-turn {
+      animation: pageTurn 0.8s ease;
+      transform-origin: left center;
+    }
+
+    .letter-content {
+      text-align: left;
+      margin-top: 25px;
+    }
+
+    .letter-content p {
+      margin-bottom: 20px;
+    }
+
+    .letter-photo {
+      width: 100%;
+      height: 220px;
+      border: 1px dashed #d6ad75;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e7c99b;
+      margin: 25px 0;
+      background: rgba(255,255,255,0.05);
+      font-size: 13px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pageTurn {
+      from {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-12deg);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        padding: 30px 18px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .welcome {
+        font-size: 32px;
+      }
+    }
   </style>
 </head>
 
@@ -148,8 +235,8 @@
 
   <main class="container">
 
-    <!-- LOCKED SCREEN -->
-    <section id="locked">
+    <!-- SCREEN 1: COUNTDOWN -->
+    <section id="locked" class="screen">
       <div class="small-heading">A little surprise awaits</div>
 
       <div class="sticker">😠</div>
@@ -164,15 +251,15 @@
       <div id="countdown">Loading...</div>
     </section>
 
-    <!-- PASSWORD SCREEN -->
-    <section id="passwordScreen" class="hidden">
+    <!-- SCREEN 2: PASSWORD -->
+    <section id="passwordScreen" class="screen hidden">
       <div class="small-heading">A little something for you</div>
 
       <h1>One little secret.</h1>
 
       <p>Enter the special four-digit code.</p>
 
-      <div class="display" id="display">____</div>
+      <div class="display" id="display">_ _ _ _</div>
 
       <div class="keypad">
         <button class="key" onclick="pressKey('1')">1</button>
@@ -191,15 +278,16 @@
         <button class="key" onclick="pressKey('0')">0</button>
         <button class="key" onclick="backspace()">⌫</button>
 
-        <button class="key enter" style="grid-column: span 3;"
+        <button class="key enter"
+          style="grid-column: span 3;"
           onclick="checkPassword()">ENTER ↗</button>
       </div>
 
       <div class="message" id="message"></div>
     </section>
 
-    <!-- WELCOME SCREEN -->
-    <section id="welcome" class="hidden">
+    <!-- SCREEN 3: CHRISTMAS GREETING -->
+    <section id="welcome" class="screen hidden">
       <div class="small-heading">Finally, you're here</div>
 
       <div class="welcome">Merry Christmas</div>
@@ -210,6 +298,81 @@
         I made a little something for you.<br>
         Take your time. There's a lot of love in here.
       </p>
+
+      <button class="letter-button" onclick="openLetter()">
+        Open your letter →
+      </button>
+    </section>
+
+    <!-- SCREEN 4: LETTER -->
+    <section id="letter" class="screen hidden">
+      <div class="small-heading">A letter for you</div>
+
+      <h1>Dear You,</h1>
+
+      <div class="gold-line"></div>
+
+      <div class="letter-content">
+        <p>
+          Some things are better written than spoken.
+          And this is one of them.
+        </p>
+
+        <div class="letter-photo">
+          Your first photo goes here
+        </div>
+
+        <p>
+          This is where your letter begins.
+          We'll replace this text with your actual words.
+        </p>
+
+        <div class="letter-photo">
+          Your next photo goes here
+        </div>
+
+        <p>
+          And there's still so much more I want to say...
+        </p>
+      </div>
+
+      <button class="letter-button" onclick="openEnding()">
+        Continue →
+      </button>
+    </section>
+
+    <!-- SCREEN 5: ENDING -->
+    <section id="ending" class="screen hidden">
+      <div class="small-heading">One last thing</div>
+
+      <h1>And that's not all...</h1>
+
+      <div class="gold-line"></div>
+
+      <p>
+        I saved one more little surprise for you.
+      </p>
+
+      <button class="letter-button" onclick="openVideo()">
+        A extra effort for my love →
+      </button>
+    </section>
+
+    <!-- SCREEN 6: VIDEO PLACEHOLDER -->
+    <section id="video" class="screen hidden">
+      <div class="small-heading">Made with love</div>
+
+      <h1>A little memory.</h1>
+
+      <div class="gold-line"></div>
+
+      <p>
+        Your cinematic video will live here.
+      </p>
+
+      <div class="letter-photo">
+        Your video will go here
+      </div>
     </section>
 
   </main>
@@ -222,14 +385,28 @@
     const PASSWORD = "1411";
     let enteredPassword = "";
 
-    const locked = document.getElementById("locked");
-    const passwordScreen = document.getElementById("passwordScreen");
-    const welcome = document.getElementById("welcome");
-    const display = document.getElementById("display");
-    const message = document.getElementById("message");
-    const countdown = document.getElementById("countdown");
+    const screens = [
+      "locked",
+      "passwordScreen",
+      "welcome",
+      "letter",
+      "ending",
+      "video"
+    ];
 
-    // Preview mode: add ?preview=yes to the website URL
+    function showScreen(screenId) {
+      screens.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      const screen = document.getElementById(screenId);
+      screen.classList.remove("hidden");
+
+      screen.classList.remove("page-turn");
+      void screen.offsetWidth;
+      screen.classList.add("page-turn");
+    }
+
     const previewMode = new URLSearchParams(
       window.location.search
     ).get("preview") === "yes";
@@ -238,11 +415,9 @@
       const now = previewMode ? unlockTime : Date.now();
 
       if (now >= unlockTime) {
-        locked.classList.add("hidden");
-        passwordScreen.classList.remove("hidden");
+        showScreen("passwordScreen");
       } else {
-        locked.classList.remove("hidden");
-        passwordScreen.classList.add("hidden");
+        showScreen("locked");
 
         const distance = unlockTime - now;
 
@@ -257,13 +432,13 @@
           (distance % (1000 * 60)) / 1000
         );
 
-        countdown.textContent =
+        document.getElementById("countdown").textContent =
           `${days}d ${hours}h ${minutes}m ${seconds}s`;
       }
     }
 
     function updateDisplay() {
-      display.textContent =
+      document.getElementById("display").textContent =
         enteredPassword.padEnd(4, "_").split("").join(" ");
     }
 
@@ -271,36 +446,55 @@
       if (enteredPassword.length < 4) {
         enteredPassword += number;
         updateDisplay();
-        message.textContent = "";
+        document.getElementById("message").textContent = "";
       }
     }
 
     function backspace() {
       enteredPassword = enteredPassword.slice(0, -1);
       updateDisplay();
-      message.textContent = "";
+      document.getElementById("message").textContent = "";
     }
 
     function clearPassword() {
       enteredPassword = "";
       updateDisplay();
-      message.textContent = "";
+      document.getElementById("message").textContent = "";
     }
 
     function checkPassword() {
       if (enteredPassword === PASSWORD) {
-        passwordScreen.classList.add("hidden");
-        welcome.classList.remove("hidden");
+        showScreen("welcome");
       } else {
-        message.textContent = "Hmm... that's not the right code. Try again.";
+        document.getElementById("message").textContent =
+          "Hmm... that's not the right code. Try again.";
+
         enteredPassword = "";
         updateDisplay();
       }
     }
 
+    function openLetter() {
+      showScreen("letter");
+    }
+
+    function openEnding() {
+      showScreen("ending");
+    }
+
+    function openVideo() {
+      showScreen("video");
+    }
+
     updateDisplay();
     updateGate();
-    setInterval(updateGate, 1000);
+    setInterval(() => {
+      if (!previewMode &&
+          Date.now() < unlockTime &&
+          !document.getElementById("locked").classList.contains("hidden")) {
+        updateGate();
+      }
+    }, 1000);
   </script>
 
 </body>
