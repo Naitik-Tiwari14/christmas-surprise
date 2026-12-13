@@ -2,500 +2,737 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Christmas Surprise</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas Surprise ❤️</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at top, #8f1d32, transparent 65%),
-        linear-gradient(135deg, #240710, #570d20, #310814);
-      color: #fff;
-      font-family: Georgia, serif;
-      text-align: center;
-    }
+:root {
+  --pink: #ffe0eb;
+  --soft-pink: #fff0f5;
+  --rose: #f28baa;
+  --dark-rose: #c83e68;
+  --red: #a9284f;
+  --white: #fffafa;
+  --gold: #e8bd82;
+  --text: #702c46;
+}
 
-    .container {
-      width: 100%;
-      max-width: 460px;
-      padding: 38px 25px;
-      border: 1px solid #d6ad75;
-      border-radius: 20px;
-      background: rgba(45, 5, 17, 0.78);
-      box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    .hidden {
-      display: none !important;
-    }
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, #ffe4ee, transparent 45%),
+    linear-gradient(145deg, #fff1f6, #ffd8e6 55%, #f7b8ce);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
 
-    .small-heading {
-      color: #e7c99b;
-      font-size: 12px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
 
-    h1 {
-      font-size: 34px;
-      font-weight: normal;
-      margin-bottom: 15px;
-    }
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
 
-    p {
-      color: #ead9d9;
-      line-height: 1.8;
-      font-size: 15px;
-    }
+.snowflake {
+  position: absolute;
+  top: -15px;
+  color: white;
+  opacity: 0.8;
+  text-shadow: 0 0 8px white;
+  animation: snowfall linear infinite;
+}
 
-    .sticker {
-      font-size: 65px;
-      margin: 20px 0;
-    }
+@keyframes snowfall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0);
+  }
+  100% {
+    transform: translateY(110vh) translateX(65px) rotate(360deg);
+  }
+}
 
-    #countdown {
-      margin-top: 25px;
-      color: #f0c98c;
-      font-size: 22px;
-      letter-spacing: 2px;
-    }
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 18px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+}
 
-    .display {
-      min-height: 58px;
-      margin: 25px 0 18px;
-      padding: 15px;
-      border: 1px solid #b88a62;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.07);
-      color: #fff;
-      font-size: 25px;
-      letter-spacing: 12px;
-    }
+.screen.active {
+  display: flex;
+  animation: fadeIn 0.8s ease forwards;
+}
 
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    .key {
-      min-height: 55px;
-      border: 1px solid rgba(214,173,117,0.65);
-      border-radius: 10px;
-      background: rgba(255,255,255,0.08);
-      color: white;
-      font-size: 20px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+.screen.fade-out {
+  animation: fadeOut 0.35s ease forwards;
+}
 
-    .key:hover {
-      background: #8f1d32;
-      border-color: #f0c98c;
-    }
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
 
-    .key:active {
-      transform: scale(0.95);
-    }
+.content {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 30px 23px;
+  border: 1px solid rgba(255,255,255,0.75);
+  border-radius: 28px;
+  background: rgba(255,250,252,0.75);
+  box-shadow: 0 18px 55px rgba(160, 49, 91, 0.13);
+  backdrop-filter: blur(12px);
+}
 
-    .enter {
-      background: #d6ad75;
-      color: #310814;
-      font-weight: bold;
-    }
+.eyebrow {
+  color: var(--dark-rose);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
 
-    .enter:hover {
-      background: #f0c98c;
-      color: #310814;
-    }
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--red);
+  line-height: 1.25;
+}
 
-    .message {
-      min-height: 22px;
-      margin-top: 15px;
-      color: #f3b4b4;
-      font-size: 13px;
-    }
+h1 {
+  font-size: clamp(32px, 7vw, 55px);
+  margin-bottom: 18px;
+}
 
-    .welcome {
-      color: #f0c98c;
-      font-size: 38px;
-      margin-bottom: 18px;
-    }
+h2 {
+  font-size: clamp(27px, 5vw, 40px);
+  margin-bottom: 18px;
+}
 
-    .gold-line {
-      width: 55px;
-      height: 1px;
-      background: #d6ad75;
-      margin: 22px auto;
-    }
+p {
+  line-height: 1.8;
+  font-size: 15px;
+}
 
-    .letter-button {
-      margin-top: 30px;
-      padding: 15px 25px;
-      border: 1px solid #d6ad75;
-      border-radius: 10px;
-      background: #d6ad75;
-      color: #310814;
-      font-family: Georgia, serif;
-      font-size: 15px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
+.emoji {
+  font-size: 55px;
+  margin-bottom: 18px;
+}
 
-    .letter-button:hover {
-      background: transparent;
-      color: #f0c98c;
-    }
+.small-note {
+  color: #a65a75;
+  font-size: 13px;
+  margin-top: 15px;
+}
 
-    .screen {
-      animation: fadeIn 0.8s ease;
-    }
+.primary-btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 25px;
+  border-radius: 30px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: linear-gradient(135deg, #e8799b, #bd345f);
+  box-shadow: 0 8px 20px rgba(190, 53, 96, 0.22);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
 
-    .page-turn {
-      animation: pageTurn 0.8s ease;
-      transform-origin: left center;
-    }
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(190, 53, 96, 0.3);
+}
 
-    .letter-content {
-      text-align: left;
-      margin-top: 25px;
-    }
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
 
-    .letter-content p {
-      margin-bottom: 20px;
-    }
+.time-box {
+  min-width: 65px;
+  padding: 13px 9px;
+  background: #ffe3ec;
+  border-radius: 15px;
+  border: 1px solid white;
+}
 
-    .letter-photo {
-      width: 100%;
-      height: 220px;
-      border: 1px dashed #d6ad75;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e7c99b;
-      margin: 25px 0;
-      background: rgba(255,255,255,0.05);
-      font-size: 13px;
-    }
+.time-box strong {
+  display: block;
+  color: var(--red);
+  font-size: 25px;
+}
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.time-box span {
+  font-size: 10px;
+  color: #a65a75;
+  letter-spacing: 1px;
+}
 
-    @keyframes pageTurn {
-      from {
-        opacity: 0;
-        transform: perspective(1000px) rotateY(-12deg);
-      }
-      to {
-        opacity: 1;
-        transform: perspective(1000px) rotateY(0);
-      }
-    }
+/* PASSWORD SCREEN */
 
-    @media (max-width: 400px) {
-      .container {
-        padding: 30px 18px;
-      }
+.date-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.4;
+  color: var(--red);
+  margin-bottom: 12px;
+}
 
-      h1 {
-        font-size: 29px;
-      }
+.date-subtitle {
+  font-size: 13px;
+  color: #a65a75;
+  margin-bottom: 25px;
+}
 
-      .welcome {
-        font-size: 32px;
-      }
-    }
-  </style>
+.password-display {
+  min-height: 58px;
+  max-width: 250px;
+  margin: 0 auto 20px;
+  padding: 14px;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #f4bbcf;
+  color: var(--red);
+  font-size: 25px;
+  letter-spacing: 12px;
+  box-shadow: inset 0 2px 8px rgba(180, 70, 110, 0.06);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  max-width: 270px;
+  margin: auto;
+}
+
+.key {
+  height: 57px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #ffe4ed);
+  border: 1px solid #f5c4d4;
+  color: var(--red);
+  font-size: 21px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(180, 70, 110, 0.08);
+  transition: 0.2s;
+}
+
+.key:hover {
+  background: #ffd5e3;
+  transform: scale(1.04);
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.key.action {
+  font-size: 13px;
+  background: #f9d3e0;
+}
+
+.error-message {
+  display: none;
+  color: #c32955;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 18px auto 0;
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* LETTER */
+
+.letter-paper {
+  text-align: left;
+  background: #fffaf8;
+  border: 1px solid #f7d6df;
+  border-radius: 18px;
+  padding: 28px 23px;
+  box-shadow: 0 8px 25px rgba(130, 45, 75, 0.08);
+}
+
+.letter-paper p {
+  margin: 16px 0;
+  color: #754258;
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.photo-placeholder {
+  width: 100%;
+  min-height: 180px;
+  margin: 23px 0;
+  border: 2px dashed #e8a9bd;
+  border-radius: 16px;
+  background: #fff0f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: #b34b70;
+  font-size: 13px;
+  text-align: center;
+  padding: 15px;
+}
+
+.photo-placeholder span {
+  font-size: 30px;
+}
+
+/* VIDEO */
+
+.video-frame {
+  width: 100%;
+  max-width: 520px;
+  margin: 25px auto 0;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #f8c4d5, #a82c54);
+  border: 5px solid white;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(120, 35, 70, 0.18);
+  overflow: hidden;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #35111f;
+}
+
+footer {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #b77b91;
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 27px 17px;
+  }
+
+  .time-box {
+    min-width: 58px;
+  }
+
+  .keypad {
+    max-width: 245px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="container">
+<div id="snow"></div>
 
-    <!-- SCREEN 1: COUNTDOWN -->
-    <section id="locked" class="screen">
-      <div class="small-heading">A little surprise awaits</div>
+<!-- 1. COUNTDOWN SCREEN -->
+<section id="locked" class="screen active">
+  <div class="content">
+    <div class="emoji">😠🎀</div>
+    <div class="eyebrow">A tiny little surprise</div>
+    <h1>Umm... you're too earlyyy!</h1>
+    <p>
+      Not yet, sillyyy. This little corner of the internet
+      is waiting for Christmas to arrive. ❤️
+    </p>
 
-      <div class="sticker">😠</div>
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>DAYS</span>
+      </div>
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>HOURS</span>
+      </div>
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>MINUTES</span>
+      </div>
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>SECONDS</span>
+      </div>
+    </div>
 
-      <h1>Too Early!</h1>
+    <p class="small-note">Come back when the clock says Christmas! 🎄</p>
+  </div>
+</section>
+
+<!-- 2. PASSWORD SCREEN -->
+<section id="passwordScreen" class="screen">
+  <div class="content">
+    <div class="emoji">💗</div>
+    <div class="eyebrow">One tiny secret first...</div>
+
+    <div class="date-heading">
+      The date that made my world a little more beautiful ♡
+    </div>
+
+    <p class="date-subtitle">Enter the most special date to unlock your surprise.</p>
+
+    <div class="password-display" id="passwordDisplay">----</div>
+
+    <div class="keypad">
+      <button class="key" onclick="pressKey('1')">1</button>
+      <button class="key" onclick="pressKey('2')">2</button>
+      <button class="key" onclick="pressKey('3')">3</button>
+      <button class="key" onclick="pressKey('4')">4</button>
+      <button class="key" onclick="pressKey('5')">5</button>
+      <button class="key" onclick="pressKey('6')">6</button>
+      <button class="key" onclick="pressKey('7')">7</button>
+      <button class="key" onclick="pressKey('8')">8</button>
+      <button class="key" onclick="pressKey('9')">9</button>
+      <button class="key action" onclick="clearPassword()">CLEAR</button>
+      <button class="key" onclick="pressKey('0')">0</button>
+      <button class="key action" onclick="backspace()">⌫</button>
+    </div>
+
+    <button class="primary-btn" onclick="checkPassword()">UNLOCK MY SURPRISE ❤️</button>
+
+    <div id="errorMessage" class="error-message">
+      IT'S YOURR BIRTHDAYYYYY MY LOVE 😭❤️<br>
+      How could you forgettt? Try againnn!
+    </div>
+
+    <p class="small-note">A little date, a whole lot of memories. 🎀</p>
+  </div>
+</section>
+
+<!-- 3. WELCOME SCREEN -->
+<section id="welcome" class="screen">
+  <div class="content">
+    <div class="emoji">🎄❤️</div>
+    <div class="eyebrow">Finallyyyyy!</div>
+    <h1>MERRY CHRISTMAS, YOUUU ❤️</h1>
+    <p>
+      I made a little something for you.
+      It's not perfect, but every bit of it has a little piece of me in it.
+    </p>
+    <p class="small-note">So... are you ready? 🥹</p>
+    <button class="primary-btn" onclick="showScreen('letter')">
+      Open your letter →
+    </button>
+  </div>
+</section>
+
+<!-- 4. LETTER SCREEN -->
+<section id="letter" class="screen">
+  <div class="content">
+    <div class="eyebrow">A little something from me</div>
+    <h2>Okay, so... where do I even start? ♡</h2>
+
+    <div class="letter-paper">
+      <p>Hiii, youuu ❤️</p>
 
       <p>
-        Patience, patience.<br>
-        This little surprise isn't ready for you yet.
+        [WRITE YOUR LETTER HERE. Start with whatever you want
+        to tell her. Make it personal, honest and completely yours.]
       </p>
 
-      <div id="countdown">Loading...</div>
-    </section>
-
-    <!-- SCREEN 2: PASSWORD -->
-    <section id="passwordScreen" class="screen hidden">
-      <div class="small-heading">A little something for you</div>
-
-      <h1>One little secret.</h1>
-
-      <p>Enter the special four-digit code.</p>
-
-      <div class="display" id="display">_ _ _ _</div>
-
-      <div class="keypad">
-        <button class="key" onclick="pressKey('1')">1</button>
-        <button class="key" onclick="pressKey('2')">2</button>
-        <button class="key" onclick="pressKey('3')">3</button>
-
-        <button class="key" onclick="pressKey('4')">4</button>
-        <button class="key" onclick="pressKey('5')">5</button>
-        <button class="key" onclick="pressKey('6')">6</button>
-
-        <button class="key" onclick="pressKey('7')">7</button>
-        <button class="key" onclick="pressKey('8')">8</button>
-        <button class="key" onclick="pressKey('9')">9</button>
-
-        <button class="key" onclick="clearPassword()">C</button>
-        <button class="key" onclick="pressKey('0')">0</button>
-        <button class="key" onclick="backspace()">⌫</button>
-
-        <button class="key enter"
-          style="grid-column: span 3;"
-          onclick="checkPassword()">ENTER ↗</button>
+      <div class="photo-placeholder">
+        <span>📸</span>
+        Add your first picture here
       </div>
 
-      <div class="message" id="message"></div>
-    </section>
-
-    <!-- SCREEN 3: CHRISTMAS GREETING -->
-    <section id="welcome" class="screen hidden">
-      <div class="small-heading">Finally, you're here</div>
-
-      <div class="welcome">Merry Christmas</div>
-
-      <div class="gold-line"></div>
-
       <p>
-        I made a little something for you.<br>
-        Take your time. There's a lot of love in here.
+        [ADD ANOTHER PART OF YOUR LETTER HERE.
+        You can talk about your favourite memories together.]
       </p>
 
-      <button class="letter-button" onclick="openLetter()">
-        Open your letter →
-      </button>
-    </section>
-
-    <!-- SCREEN 4: LETTER -->
-    <section id="letter" class="screen hidden">
-      <div class="small-heading">A letter for you</div>
-
-      <h1>Dear You,</h1>
-
-      <div class="gold-line"></div>
-
-      <div class="letter-content">
-        <p>
-          Some things are better written than spoken.
-          And this is one of them.
-        </p>
-
-        <div class="letter-photo">
-          Your first photo goes here
-        </div>
-
-        <p>
-          This is where your letter begins.
-          We'll replace this text with your actual words.
-        </p>
-
-        <div class="letter-photo">
-          Your next photo goes here
-        </div>
-
-        <p>
-          And there's still so much more I want to say...
-        </p>
+      <div class="photo-placeholder">
+        <span>🎀</span>
+        Add another favourite memory here
       </div>
 
-      <button class="letter-button" onclick="openEnding()">
-        Continue →
-      </button>
-    </section>
-
-    <!-- SCREEN 5: ENDING -->
-    <section id="ending" class="screen hidden">
-      <div class="small-heading">One last thing</div>
-
-      <h1>And that's not all...</h1>
-
-      <div class="gold-line"></div>
-
       <p>
-        I saved one more little surprise for you.
+        [CONTINUE YOUR LETTER HERE.
+        Add as many paragraphs and pictures as you like.]
       </p>
 
-      <button class="letter-button" onclick="openVideo()">
-        A extra effort for my love →
-      </button>
-    </section>
+      <p>With lots and lots of love, ❤️</p>
+    </div>
 
-    <!-- SCREEN 6: VIDEO PLACEHOLDER -->
-    <section id="video" class="screen hidden">
-      <div class="small-heading">Made with love</div>
+    <button class="primary-btn" onclick="showScreen('ending')">
+      One last thing...
+    </button>
+  </div>
+</section>
 
-      <h1>A little memory.</h1>
+<!-- 5. ENDING SCREEN -->
+<section id="ending" class="screen">
+  <div class="content">
+    <div class="emoji">🥹💗</div>
+    <div class="eyebrow">Before you go...</div>
+    <h1>There's one more thinggg!</h1>
+    <p>
+      [WRITE YOUR SEPARATE ENDING MESSAGE HERE.
+      Keep it short, sweet and personal.]
+    </p>
+    <p class="small-note">I put a little extra effort into this one. 🎀</p>
 
-      <div class="gold-line"></div>
+    <button class="primary-btn" onclick="showScreen('video')">
+      A EXTRA EFFORT FOR MY LOVE →
+    </button>
+  </div>
+</section>
 
-      <p>
-        Your cinematic video will live here.
-      </p>
+<!-- 6. VIDEO SCREEN -->
+<section id="video" class="screen">
+  <div class="content">
+    <div class="emoji">🎬❤️</div>
+    <div class="eyebrow">Made with love</div>
+    <h1>And this one's for youuu.</h1>
+    <p>
+      A few little moments, a few memories,
+      and a video made just for you.
+    </p>
 
-      <div class="letter-photo">
-        Your video will go here
-      </div>
-    </section>
+    <div class="video-frame">
+      <!-- Put your video file in the same folder as index.html.
+           Name it video.mp4 -->
+      <video controls playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+    </div>
 
-  </main>
+    <p class="small-note">Every little moment means something. ❤️</p>
+    <footer>Made with a little extra effort, just for you. 🎀</footer>
+  </div>
+</section>
 
-  <script>
-    const unlockTime = new Date(
-      "2026-12-25T00:00:00+05:30"
-    ).getTime();
+<script>
+/* SETTINGS */
 
-    const PASSWORD = "1411";
-    let enteredPassword = "";
+const unlockTime = new Date("2026-12-25T00:00:00+05:30").getTime();
+const correctPassword = "1411";
 
-    const screens = [
-      "locked",
-      "passwordScreen",
-      "welcome",
-      "letter",
-      "ending",
-      "video"
-    ];
+const params = new URLSearchParams(window.location.search);
+const previewMode = params.get("preview") === "yes";
 
-    function showScreen(screenId) {
-      screens.forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
+let enteredPassword = "";
+let currentScreen = "";
 
-      const screen = document.getElementById(screenId);
-      screen.classList.remove("hidden");
+/* SCREEN TRANSITIONS */
 
-      screen.classList.remove("page-turn");
-      void screen.offsetWidth;
-      screen.classList.add("page-turn");
+function showScreen(screenId) {
+  if (currentScreen === screenId) return;
+
+  const oldScreen = document.querySelector(".screen.active");
+  const newScreen = document.getElementById(screenId);
+
+  if (!newScreen) return;
+
+  if (oldScreen) {
+    oldScreen.classList.remove("active");
+    oldScreen.classList.remove("fade-out");
+    oldScreen.classList.add("fade-out");
+
+    setTimeout(() => {
+      oldScreen.classList.remove("fade-out");
+      oldScreen.style.display = "none";
+
+      newScreen.style.display = "flex";
+      newScreen.classList.add("active");
+    }, 350);
+  } else {
+    newScreen.style.display = "flex";
+    newScreen.classList.add("active");
+  }
+
+  currentScreen = screenId;
+}
+
+/* COUNTDOWN AND UNLOCK */
+
+function updateCountdown() {
+  const now = previewMode ? unlockTime : Date.now();
+  const difference = unlockTime - now;
+
+  if (difference <= 0) {
+    if (currentScreen === "" || currentScreen === "locked") {
+      showScreen("passwordScreen");
     }
+    return;
+  }
 
-    const previewMode = new URLSearchParams(
-      window.location.search
-    ).get("preview") === "yes";
+  document.getElementById("days").textContent =
+    Math.floor(difference / (1000 * 60 * 60 * 24));
 
-    function updateGate() {
-      const now = previewMode ? unlockTime : Date.now();
+  document.getElementById("hours").textContent =
+    Math.floor((difference / (1000 * 60 * 60)) % 24);
 
-      if (now >= unlockTime) {
-        showScreen("passwordScreen");
-      } else {
-        showScreen("locked");
+  document.getElementById("minutes").textContent =
+    Math.floor((difference / (1000 * 60)) % 60);
 
-        const distance = unlockTime - now;
+  document.getElementById("seconds").textContent =
+    Math.floor((difference / 1000) % 60);
+}
 
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor(
-          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-        );
-        const minutes = Math.floor(
-          (distance % (1000 * 60 * 60)) / (1000 * 60)
-        );
-        const seconds = Math.floor(
-          (distance % (1000 * 60)) / 1000
-        );
+function checkGate() {
+  if (previewMode || Date.now() >= unlockTime) {
+    showScreen("passwordScreen");
+  } else {
+    showScreen("locked");
+    updateCountdown();
+  }
+}
 
-        document.getElementById("countdown").textContent =
-          `${days}d ${hours}h ${minutes}m ${seconds}s`;
-      }
+checkGate();
+
+setInterval(() => {
+  if (currentScreen === "locked") {
+    updateCountdown();
+
+    if (!previewMode && Date.now() >= unlockTime) {
+      showScreen("passwordScreen");
     }
+  }
+}, 1000);
 
-    function updateDisplay() {
-      document.getElementById("display").textContent =
-        enteredPassword.padEnd(4, "_").split("").join(" ");
-    }
+/* PASSWORD KEYPAD */
 
-    function pressKey(number) {
-      if (enteredPassword.length < 4) {
-        enteredPassword += number;
-        updateDisplay();
-        document.getElementById("message").textContent = "";
-      }
-    }
+function updatePasswordDisplay() {
+  const visible = enteredPassword
+    .padEnd(4, "-")
+    .split("")
+    .map((digit, index) =>
+      index < enteredPassword.length ? "●" : "-"
+    )
+    .join(" ");
 
-    function backspace() {
-      enteredPassword = enteredPassword.slice(0, -1);
-      updateDisplay();
-      document.getElementById("message").textContent = "";
-    }
+  document.getElementById("passwordDisplay").textContent = visible;
+}
 
-    function clearPassword() {
-      enteredPassword = "";
-      updateDisplay();
-      document.getElementById("message").textContent = "";
-    }
+function pressKey(number) {
+  if (enteredPassword.length >= 4) return;
 
-    function checkPassword() {
-      if (enteredPassword === PASSWORD) {
-        showScreen("welcome");
-      } else {
-        document.getElementById("message").textContent =
-          "Hmm... that's not the right code. Try again.";
+  enteredPassword += number;
+  document.getElementById("errorMessage").style.display = "none";
+  updatePasswordDisplay();
 
-        enteredPassword = "";
-        updateDisplay();
-      }
-    }
+  if (enteredPassword.length === 4) {
+    setTimeout(checkPassword, 250);
+  }
+}
 
-    function openLetter() {
-      showScreen("letter");
-    }
+function clearPassword() {
+  enteredPassword = "";
+  document.getElementById("errorMessage").style.display = "none";
+  updatePasswordDisplay();
+}
 
-    function openEnding() {
-      showScreen("ending");
-    }
+function backspace() {
+  enteredPassword = enteredPassword.slice(0, -1);
+  document.getElementById("errorMessage").style.display = "none";
+  updatePasswordDisplay();
+}
 
-    function openVideo() {
-      showScreen("video");
-    }
+function checkPassword() {
+  if (enteredPassword === correctPassword) {
+    document.getElementById("errorMessage").style.display = "none";
+    enteredPassword = "";
+    updatePasswordDisplay();
+    showScreen("welcome");
+  } else {
+    const error = document.getElementById("errorMessage");
+    error.style.display = "block";
 
-    updateDisplay();
-    updateGate();
-    setInterval(() => {
-      if (!previewMode &&
-          Date.now() < unlockTime &&
-          !document.getElementById("locked").classList.contains("hidden")) {
-        updateGate();
-      }
-    }, 1000);
-  </script>
+    error.style.animation = "none";
+    void error.offsetWidth;
+    error.style.animation = "shake 0.35s ease";
+
+    enteredPassword = "";
+    updatePasswordDisplay();
+  }
+}
+
+/* PHYSICAL KEYBOARD SUPPORT */
+
+document.addEventListener("keydown", (event) => {
+  if (currentScreen !== "passwordScreen") return;
+
+  if (/^[0-9]$/.test(event.key)) {
+    pressKey(event.key);
+  } else if (event.key === "Backspace") {
+    backspace();
+  } else if (event.key === "Escape") {
+    clearPassword();
+  } else if (event.key === "Enter") {
+    checkPassword();
+  }
+});
+
+/* SNOWFALL */
+
+function createSnow() {
+  const snowContainer = document.getElementById("snow");
+  const snowSymbols = ["❄", "✦", "•"];
+
+  for (let i = 0; i < 35; i++) {
+    const flake = document.createElement("div");
+    flake.className = "snowflake";
+    flake.textContent =
+      snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (8 + Math.random() * 13) + "px";
+    flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+    flake.style.animationDelay = (-Math.random() * 15) + "s";
+
+    snowContainer.appendChild(flake);
+  }
+}
+
+createSnow();
+updatePasswordDisplay();
+</script>
 
 </body>
 </html>
